@@ -1,9 +1,10 @@
 import pytesseract
+from PIL import Image, ImageOps, ImageEnhance
 
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
-from PIL import Image, ImageOps
+
+# Works on Render/Linux and also works if Tesseract is available in PATH.
+# On Windows, if Tesseract is installed and added to PATH, this also works.
+pytesseract.pytesseract.tesseract_cmd = "tesseract"
 
 
 def extract_text(image_path):
@@ -16,23 +17,39 @@ def extract_text(image_path):
 
     # Convert to grayscale
     image = image.convert("L")
+
+    # Improve contrast
     image = ImageOps.autocontrast(image)
 
-    text = pytesseract.image_to_string(image, config="--psm 11") + "\n" + pytesseract.image_to_string(image, config="--psm 6")
+    # Extract text using two OCR modes
+    text_psm_11 = pytesseract.image_to_string(
+        image,
+        config="--psm 11"
+    )
 
-    return text
+    text_psm_6 = pytesseract.image_to_string(
+        image,
+        config="--psm 6"
+    )
+
+    return text_psm_11 + "\n" + text_psm_6
+
 
 def extract_text_with_boxes(image_path):
     image = Image.open(image_path)
 
+    # Enlarge the image
     image = image.resize(
         (image.width * 3, image.height * 3)
     )
 
+    # Convert to grayscale
     image = image.convert("L")
-    from PIL import ImageEnhance
+
+    # Improve contrast
     image = ImageEnhance.Contrast(image).enhance(2.0)
 
+    # Extract OCR data with bounding boxes
     data = pytesseract.image_to_data(
         image,
         config="--psm 6",
@@ -43,7 +60,11 @@ def extract_text_with_boxes(image_path):
 
     for i in range(len(data["text"])):
         text = data["text"][i].strip()
-        confidence = float(data["conf"][i])
+
+        try:
+            confidence = float(data["conf"][i])
+        except (ValueError, TypeError):
+            confidence = 0.0
 
         if text and confidence >= 45:
             results.append({
