@@ -30,8 +30,6 @@ function App() {
     net_quantity: string | null;
     country_of_origin: string | null;
   } | null>(null);
-  ;
-
   const [overallResult, setOverallResult] = useState<{
     status: string;
     score: number;
@@ -69,9 +67,7 @@ function App() {
     fileInputRef.current?.click();
   };
 
-  const handleImageChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
     if (!file) return;
@@ -94,19 +90,14 @@ function App() {
       const formData = new FormData();
       formData.append("image", selectedFile);
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/scan",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/scan`, {
+        method: "POST",
+        body: formData,
+      });
 
       const data = await response.json();
       const geminiText =
-        typeof data.gemini_result === "string"
-          ? data.gemini_result
-          : "";
+        typeof data.gemini_result === "string" ? data.gemini_result : "";
 
       let geminiData: any = {};
 
@@ -134,16 +125,14 @@ function App() {
         // Fallback for Markdown response
         const regex = new RegExp(
           `(?:^|\\n)-\\s*\\*\\*${field}:\\*\\*\\s*(.*)`,
-          "i"
+          "i",
         );
 
         const match = geminiText.match(regex);
 
         if (!match) return null;
 
-        const value = match[1]
-          .replace(/\*.*$/, "")
-          .trim();
+        const value = match[1].replace(/\*.*$/, "").trim();
 
         if (!value || value.toLowerCase().startsWith("null")) {
           return null;
@@ -158,7 +147,6 @@ function App() {
         net_quantity: getGeminiField("net_quantity"),
         country_of_origin: getGeminiField("country_of_origin"),
       });
-
 
       setOcrBoxes(data.ocr_boxes || []);
 
@@ -208,7 +196,6 @@ function App() {
       ]);
 
       setOcrBoxes(data.ocr_boxes || []);
-
     } catch (error) {
       setProductInfo({
         product: null,
@@ -217,7 +204,6 @@ function App() {
         country_of_origin: null,
       });
       console.error("Scan failed:", error);
-
     } finally {
       setIsScanning(false);
     }
@@ -234,20 +220,19 @@ function App() {
   };
 
   const passCount = results.filter(
-    (item) => item.result?.status === "PASS"
+    (item) => item.result?.status === "PASS",
   ).length;
 
   const failCount = results.filter(
-    (item) => item.result?.status === "FAIL"
+    (item) => item.result?.status === "FAIL",
   ).length;
 
   const reviewCount = results.filter(
-    (item) => item.result?.status === "REVIEW"
+    (item) => item.result?.status === "REVIEW",
   ).length;
 
   return (
     <div className="app">
-
       {/* NAVBAR */}
 
       <nav className="navbar">
@@ -263,21 +248,16 @@ function App() {
           <span>ContextWeave</span>
         </div>
 
-        <div className="nav-badge">
-          ● AI Scanner Online
-        </div>
+        <div className="nav-badge">● AI Scanner Online</div>
       </nav>
-
 
       {/* HERO */}
 
       <main className="main-container">
-
         {!image && (
           <section className="hero">
             {/* MISSION / QUOTE */}
             <div className="mission-section">
-
               <div className="mission-copy">
                 <div className="quote-mark">“</div>
 
@@ -287,7 +267,8 @@ function App() {
                 </h2>
 
                 <p>
-                  AI-powered label analysis for a fairer and more informed India.
+                  AI-powered label analysis for a fairer and more informed
+                  India.
                 </p>
                 <div className="mission-trust">
                   <span>✓ Accurate Analysis</span>
@@ -297,7 +278,6 @@ function App() {
               </div>
 
               <div className="mission-features">
-
                 <div className="mission-feature">
                   <div className="mission-icon">🛡️</div>
                   <div>
@@ -321,14 +301,10 @@ function App() {
                     <small>Build a safer marketplace</small>
                   </div>
                 </div>
-
               </div>
-
             </div>
 
-            <div className="hero-badge">
-              ✨ AI-POWERED COMPLIANCE
-            </div>
+            <div className="hero-badge">✨ AI-POWERED COMPLIANCE</div>
 
             <h1>
               Check product labels.
@@ -337,29 +313,19 @@ function App() {
             </h1>
 
             <p className="hero-subtitle">
-              Scan packaged commodities and analyze their
-              Legal Metrology declarations using AI-powered
-              image and text recognition.
+              Scan packaged commodities and analyze their Legal Metrology
+              declarations using AI-powered image and text recognition.
             </p>
 
             <div className="upload-card">
-
-              <div className="upload-icon">
-                ↑
-              </div>
+              <div className="upload-icon">↑</div>
 
               <h2>Upload a product image</h2>
 
-              <p>
-                JPG, PNG or WEBP · Best results with clear label images
-              </p>
+              <p>JPG, PNG or WEBP · Best results with clear label images</p>
 
               <div className="upload-actions">
-
-                <button
-                  className="primary-button"
-                  onClick={handleUploadClick}
-                >
+                <button className="primary-button" onClick={handleUploadClick}>
                   📁 Choose Image
                 </button>
 
@@ -369,7 +335,6 @@ function App() {
                 >
                   📷 Camera
                 </button>
-
               </div>
 
               <input
@@ -380,12 +345,9 @@ function App() {
                 onChange={handleImageChange}
                 hidden
               />
-
             </div>
 
-
             <div className="feature-row">
-
               <div className="feature-card">
                 <span>🔍</span>
                 <strong>OCR Detection</strong>
@@ -403,12 +365,13 @@ function App() {
                 <strong>Compliance Check</strong>
                 <small>Review detected issues</small>
               </div>
-
             </div>
             <div className="how-it-works">
               <div className="how-header">
                 <span>HOW IT WORKS</span>
-                <h2>How LegalMetrix <em>works.</em></h2>
+                <h2>
+                  How LegalMetrix <em>works.</em>
+                </h2>
                 <p>
                   From a product image to an intelligent compliance report —
                   here's how our system analyzes packaged commodities.
@@ -416,13 +379,13 @@ function App() {
               </div>
 
               <div className="how-steps">
-
                 <div className="how-step">
                   <div className="step-number">01</div>
                   <div className="step-content">
                     <h3>Scan the Product</h3>
                     <p>
-                      Upload or capture a clear image of the packaged product label.
+                      Upload or capture a clear image of the packaged product
+                      label.
                     </p>
                   </div>
                 </div>
@@ -432,8 +395,8 @@ function App() {
                   <div className="step-content">
                     <h3>Extract Label Data</h3>
                     <p>
-                      OCR detects text, prices, dates, quantities and their locations
-                      on the label.
+                      OCR detects text, prices, dates, quantities and their
+                      locations on the label.
                     </p>
                   </div>
                 </div>
@@ -443,8 +406,8 @@ function App() {
                   <div className="step-content">
                     <h3>AI Understands the Label</h3>
                     <p>
-                      AI analyzes the product image and extracted text to identify
-                      important declarations.
+                      AI analyzes the product image and extracted text to
+                      identify important declarations.
                     </p>
                   </div>
                 </div>
@@ -454,8 +417,8 @@ function App() {
                   <div className="step-content">
                     <h3>Compliance Check</h3>
                     <p>
-                      Each declaration is evaluated and classified as PASS, FAIL or
-                      REVIEW.
+                      Each declaration is evaluated and classified as PASS, FAIL
+                      or REVIEW.
                     </p>
                   </div>
                 </div>
@@ -465,48 +428,34 @@ function App() {
                   <div className="step-content">
                     <h3>Get Your Compliance Report</h3>
                     <p>
-                      View your compliance score, detected issues, OCR evidence and
-                      generate a report.
+                      View your compliance score, detected issues, OCR evidence
+                      and generate a report.
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
-
           </section>
         )}
-
 
         {/* IMAGE PREVIEW */}
 
         {image && !overallResult && !isScanning && (
           <section className="preview-section">
-
             <div className="section-heading">
               <div>
                 <span className="eyebrow">STEP 01</span>
                 <h2>Review your product</h2>
-                <p>
-                  Make sure the label is clearly visible before scanning.
-                </p>
+                <p>Make sure the label is clearly visible before scanning.</p>
               </div>
             </div>
 
             <div className="preview-layout">
-
               <div className="product-preview">
-
-                <img
-                  src={image}
-                  alt="Selected product"
-                  ref={imageRef}
-                />
-
+                <img src={image} alt="Selected product" ref={imageRef} />
               </div>
 
               <div className="preview-info">
-
                 <div className="info-card">
                   <span>FILE</span>
                   <strong>{selectedFile?.name}</strong>
@@ -522,10 +471,7 @@ function App() {
                   Image ready for analysis
                 </div>
 
-                <button
-                  className="scan-button"
-                  onClick={handleScan}
-                >
+                <button className="scan-button" onClick={handleScan}>
                   🔍 Analyze Product
                   <span>→</span>
                 </button>
@@ -539,26 +485,18 @@ function App() {
                 >
                   Choose another image
                 </button>
-
               </div>
-
             </div>
-
           </section>
         )}
-
 
         {/* SCANNING */}
 
         {isScanning && (
           <section className="scanning-screen">
-
             <div className="scanner-animation">
               <div className="scan-preview">
-                <img
-                  src={image || ""}
-                  alt="Scanning product"
-                />
+                <img src={image || ""} alt="Scanning product" />
                 <div className="scan-line"></div>
                 <div className="scan-corner top-left"></div>
                 <div className="scan-corner top-right"></div>
@@ -570,18 +508,15 @@ function App() {
             <div className="scanning-text">
               <span className="eyebrow">AI ANALYSIS IN PROGRESS</span>
 
-              <h2>
-                Analyzing package...
-              </h2>
+              <h2>Analyzing package...</h2>
 
               <p>
-                Our AI is reading the product label and checking
-                compliance declarations.
+                Our AI is reading the product label and checking compliance
+                declarations.
               </p>
             </div>
 
             <div className="progress-steps">
-
               <div className="active">
                 <span>✓</span>
                 Image processing
@@ -601,30 +536,21 @@ function App() {
                 <span>○</span>
                 Generate results
               </div>
-
             </div>
-
           </section>
         )}
-
 
         {/* RESULTS */}
 
         {overallResult && !isScanning && (
           <section className="results-section">
-
             <div className="results-header">
-
               <div>
                 <span className="eyebrow">ANALYSIS COMPLETE</span>
 
-                <h1>
-                  Compliance Report
-                </h1>
+                <h1>Compliance Report</h1>
 
-                <p>
-                  AI analysis of your packaged product label.
-                </p>
+                <p>AI analysis of your packaged product label.</p>
               </div>
 
               <button
@@ -639,62 +565,41 @@ function App() {
               >
                 + New Scan
               </button>
-              <button
-                className="report-button"
-                onClick={() => window.print()}
-              >
+              <button className="report-button" onClick={() => window.print()}>
                 📄 Download Report
               </button>
-
             </div>
-
 
             {/* SCORE */}
 
             <div className="product-info-card">
-
-              <div className="product-info-icon">
-                🧃
-              </div>
+              <div className="product-info-icon">🧃</div>
 
               <div className="product-info-main">
                 <span className="eyebrow">AI DETECTED PRODUCT</span>
 
-                <h2>
-                  {productInfo?.product || "Packaged Product"}
-                </h2>
+                <h2>{productInfo?.product || "Packaged Product"}</h2>
 
-                <p>
-                  {productInfo?.brand || "Brand not determined"}
-                </p>
+                <p>{productInfo?.brand || "Brand not determined"}</p>
               </div>
 
               <div className="product-info-details">
-
                 <div>
                   <span>NET QUANTITY</span>
-                  <strong>
-                    {productInfo?.net_quantity || "—"}
-                  </strong>
+                  <strong>{productInfo?.net_quantity || "—"}</strong>
                 </div>
 
                 <div>
                   <span>ORIGIN</span>
-                  <strong>
-                    {productInfo?.country_of_origin || "—"}
-                  </strong>
+                  <strong>{productInfo?.country_of_origin || "—"}</strong>
                 </div>
-
               </div>
-
             </div>
             <div className="dashboard-grid">
-
               <div className="score-card">
-
                 <div
                   className={`score-circle ${getStatusClass(
-                    overallResult.status
+                    overallResult.status,
                   )}`}
                 >
                   <div>
@@ -704,9 +609,7 @@ function App() {
                 </div>
 
                 <div className="score-info">
-                  <span className="eyebrow">
-                    OVERALL COMPLIANCE
-                  </span>
+                  <span className="eyebrow">OVERALL COMPLIANCE</span>
 
                   <h2>
                     {overallResult.status === "PASS"
@@ -722,14 +625,11 @@ function App() {
                       : "Based on the declarations detected from the product image."}
                   </p>
                 </div>
-
               </div>
-
 
               {/* STATISTICS */}
 
               <div className="stats-grid">
-
                 <div className="stat-card pass-stat">
                   <span>✓</span>
                   <strong>{passCount}</strong>
@@ -747,23 +647,16 @@ function App() {
                   <strong>{reviewCount}</strong>
                   <small>Review</small>
                 </div>
-
               </div>
-
             </div>
-
 
             {/* PRODUCT + CHECKS */}
 
             <div className="results-content">
-
               <div className="result-image-card">
-
                 <div className="card-title">
                   <div>
-                    <span className="eyebrow">
-                      SCANNED PRODUCT
-                    </span>
+                    <span className="eyebrow">SCANNED PRODUCT</span>
 
                     <h3>Label Analysis</h3>
                   </div>
@@ -774,7 +667,6 @@ function App() {
                 </div>
 
                 <div className="result-image">
-
                   <div className="ocr-image-wrapper">
                     <img
                       src={image || ""}
@@ -787,17 +679,20 @@ function App() {
                         (selectedCheck === "MRP Declaration" &&
                           /mrp|maximum|price|rs\.?|₹/i.test(box.text)) ||
                         (selectedCheck === "Manufacturer" &&
-                          /manufacturer|manufactured|address|packer|packed/i.test(box.text));
+                          /manufacturer|manufactured|address|packer|packed/i.test(
+                            box.text,
+                          ));
 
                       return (
                         <div
                           key={index}
-                          className={`ocr-box ${selectedCheck
-                            ? isSelected
-                              ? "ocr-box-active"
-                              : "ocr-box-dim"
-                            : ""
-                            }`}
+                          className={`ocr-box ${
+                            selectedCheck
+                              ? isSelected
+                                ? "ocr-box-active"
+                                : "ocr-box-dim"
+                              : ""
+                          }`}
                           style={{
                             left: `${(box.x / 3 / (imageRef.current?.naturalWidth || 1)) * 100}%`,
                             top: `${(box.y / 3 / (imageRef.current?.naturalHeight || 1)) * 100}%`,
@@ -809,11 +704,9 @@ function App() {
                       );
                     })}
                   </div>
-
                 </div>
 
                 <div className="legend">
-
                   <span>
                     <i className="green-dot"></i>
                     Pass
@@ -828,44 +721,34 @@ function App() {
                     <i className="red-dot"></i>
                     Fail
                   </span>
-
                 </div>
-
               </div>
-
 
               {/* CHECK LIST */}
 
               <div className="checks-panel">
-
                 <div className="card-title">
                   <div>
-                    <span className="eyebrow">
-                      COMPLIANCE ENGINE
-                    </span>
+                    <span className="eyebrow">COMPLIANCE ENGINE</span>
 
                     <h3>Declaration Checks</h3>
                   </div>
                 </div>
 
                 <div className="checks-list">
-
                   {results.map((item, index) => (
-
                     <div
-                      className={`result-check ${selectedCheck === item.name ? "selected-check" : ""
-                        }`}
+                      className={`result-check ${
+                        selectedCheck === item.name ? "selected-check" : ""
+                      }`}
                       key={index}
                       onClick={() =>
                         setSelectedCheck(
-                          selectedCheck === item.name ? null : item.name
+                          selectedCheck === item.name ? null : item.name,
                         )
                       }
                     >
-
-                      <div className="check-icon">
-                        {item.icon}
-                      </div>
+                      <div className="check-icon">{item.icon}</div>
 
                       <div className="check-content">
                         <strong>{item.name}</strong>
@@ -874,36 +757,24 @@ function App() {
 
                       <div
                         className={`result-status ${getStatusClass(
-                          item.result?.status
+                          item.result?.status,
                         )}`}
                       >
-                        <span>
-                          {getStatusIcon(item.result?.status)}
-                        </span>
+                        <span>{getStatusIcon(item.result?.status)}</span>
 
                         {item.result?.status}
                       </div>
-
                     </div>
-
                   ))}
-
                 </div>
-
               </div>
-
             </div>
-
           </section>
         )}
-
       </main>
 
-
       <footer className="site-footer">
-
         <div className="footer-main">
-
           {/* BRAND */}
           <div className="footer-brand">
             <div className="footer-logo">✓</div>
@@ -913,75 +784,47 @@ function App() {
               <span>Compliance AI</span>
             </div>
 
-            <div className="sih-badge">
-              ✦ SIH 2026
-            </div>
+            <div className="sih-badge">✦ SIH 2026</div>
           </div>
-
 
           {/* PROJECT */}
           <div className="footer-project">
-
-            <span className="footer-label">
-              PROJECT
-            </span>
+            <span className="footer-label">PROJECT</span>
 
             <h3>LegalMetrix</h3>
 
             <p>
-              AI-powered packaged commodity compliance prototype
-              for transparent labels and a fairer India.
+              AI-powered packaged commodity compliance prototype for transparent
+              labels and a fairer India.
             </p>
-
           </div>
-
 
           {/* CONTACT */}
           <div className="footer-contact">
-
-            <span className="footer-label">
-              CONTACT
-            </span>
+            <span className="footer-label">CONTACT</span>
 
             <div className="contact-row">
-
-              <div className="contact-icon">
-                ✉
-              </div>
+              <div className="contact-icon">✉</div>
 
               <div>
                 <a href="mailto:tarunshuklats49@gmail.com">
                   tarunshuklats49@gmail.com
                 </a>
 
-                <span>
-                  For queries, collaboration or feedback
-                </span>
+                <span>For queries, collaboration or feedback</span>
               </div>
-
             </div>
-
           </div>
-
         </div>
-
 
         {/* FOOTER BOTTOM */}
 
         <div className="footer-bottom">
+          <span>© 2026 LegalMetrix. All rights reserved.</span>
 
-          <span>
-            © 2026 LegalMetrix. All rights reserved.
-          </span>
-
-          <span>
-            Built for a Safer, More Transparent India. 🇮🇳
-          </span>
-
+          <span>Built for a Safer, More Transparent India. 🇮🇳</span>
         </div>
-
       </footer>
-
     </div>
   );
 }
